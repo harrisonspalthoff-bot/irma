@@ -1,0 +1,435 @@
+{
+  "assets": [
+    {
+      "id": "WS",
+      "label": "Office laptops",
+      "kind": "it_endpoint",
+      "zone": "OFFICE",
+      "x": 2.5,
+      "y": 2.5,
+      "short": "Laptops"
+    },
+    {
+      "id": "IDP",
+      "label": "Identity / sign-in (AD)",
+      "kind": "it_service",
+      "zone": "OFFICE",
+      "x": 6,
+      "y": 2,
+      "short": "Sign-in (AD)"
+    },
+    {
+      "id": "EMAIL",
+      "label": "Email",
+      "kind": "it_service",
+      "zone": "OFFICE",
+      "x": 9,
+      "y": 2,
+      "short": "Email"
+    },
+    {
+      "id": "ERP",
+      "label": "ERP: orders, shipping docs, invoices",
+      "kind": "it_service",
+      "zone": "OFFICE",
+      "x": 6,
+      "y": 5.5,
+      "short": "ERP"
+    },
+    {
+      "id": "CUI",
+      "label": "Engineering file share (CUI drawings)",
+      "kind": "it_service",
+      "zone": "OFFICE",
+      "x": 9.5,
+      "y": 5.5,
+      "covered_defense_information": true,
+      "short": "CUI files"
+    },
+    {
+      "id": "CAM",
+      "label": "CAM programming station",
+      "kind": "it_endpoint",
+      "zone": "OFFICE",
+      "x": 11.5,
+      "y": 3.5,
+      "covered_defense_information": true,
+      "short": "CAM"
+    },
+    {
+      "id": "FW",
+      "label": "IT/OT firewall and jump host",
+      "kind": "conduit",
+      "zone": "SERVERS",
+      "x": 14.5,
+      "y": 1.5,
+      "short": "Firewall"
+    },
+    {
+      "id": "MES",
+      "label": "MES: job release, travelers",
+      "kind": "ot_service",
+      "zone": "SERVERS",
+      "x": 17,
+      "y": 1.5,
+      "short": "MES"
+    },
+    {
+      "id": "DNC",
+      "label": "DNC: CNC program delivery",
+      "kind": "ot_service",
+      "zone": "SERVERS",
+      "x": 14.5,
+      "y": 4.2,
+      "short": "DNC"
+    },
+    {
+      "id": "QMS",
+      "label": "Inspection records (QMS)",
+      "kind": "ot_service",
+      "zone": "SERVERS",
+      "x": 17,
+      "y": 4.2,
+      "short": "QMS"
+    },
+    {
+      "id": "PLC_R",
+      "label": "Robot cell controller",
+      "kind": "ot_controller",
+      "zone": "MILL5",
+      "x": 19.5,
+      "y": 11.5,
+      "short": "Robot ctrl"
+    },
+    {
+      "id": "VMC1",
+      "label": "3-axis mill 1",
+      "kind": "machine",
+      "zone": "MILL3",
+      "group": "MILL3",
+      "x": 2.5,
+      "y": 14,
+      "short": "Mill 1"
+    },
+    {
+      "id": "VMC2",
+      "label": "3-axis mill 2",
+      "kind": "machine",
+      "zone": "MILL3",
+      "group": "MILL3",
+      "x": 6.5,
+      "y": 14,
+      "short": "Mill 2"
+    },
+    {
+      "id": "VMC3",
+      "label": "3-axis mill 3",
+      "kind": "machine",
+      "zone": "MILL3",
+      "group": "MILL3",
+      "x": 10.5,
+      "y": 14,
+      "short": "Mill 3"
+    },
+    {
+      "id": "HMC1",
+      "label": "5-axis mill A (robot loaded)",
+      "kind": "machine",
+      "zone": "MILL5",
+      "group": "MILL5",
+      "x": 16,
+      "y": 15,
+      "short": "5-axis A"
+    },
+    {
+      "id": "HMC2",
+      "label": "5-axis mill B (robot loaded)",
+      "kind": "machine",
+      "zone": "MILL5",
+      "group": "MILL5",
+      "x": 23,
+      "y": 15,
+      "short": "5-axis B"
+    },
+    {
+      "id": "LAT1",
+      "label": "CNC lathe 1",
+      "kind": "machine",
+      "zone": "TURN",
+      "group": "TURN",
+      "x": 28.5,
+      "y": 14,
+      "short": "Lathe 1"
+    },
+    {
+      "id": "LAT2",
+      "label": "CNC lathe 2",
+      "kind": "machine",
+      "zone": "TURN",
+      "group": "TURN",
+      "x": 33,
+      "y": 14,
+      "short": "Lathe 2"
+    },
+    {
+      "id": "CMM1",
+      "label": "Coordinate measuring machine",
+      "kind": "machine",
+      "zone": "INSPECT",
+      "group": "INSPECT",
+      "x": 31,
+      "y": 4,
+      "short": "CMM"
+    },
+    {
+      "id": "WASH1",
+      "label": "Deburr and wash station",
+      "kind": "machine",
+      "zone": "WASH",
+      "group": "WASH",
+      "x": 23,
+      "y": 3,
+      "short": "Wash"
+    },
+    {
+      "id": "SHIP",
+      "label": "Shipping dock",
+      "kind": "dock",
+      "zone": "DOCK",
+      "x": 39,
+      "y": 11,
+      "short": "Dock"
+    }
+  ],
+  "questionList": [
+    {
+      "question_id": "Q_SEG",
+      "text": "Is the plant network separated from the office network, with a firewall that only allows what production needs?",
+      "effect": "GATE",
+      "default_answer": "False",
+      "capability": null,
+      "claims": "A4,A6",
+      "note": "Default No: 81% of Dragos assessments found poor IT/OT segmentation."
+    },
+    {
+      "question_id": "Q_ID",
+      "text": "Do plant systems use their own logins, separate from the office domain?",
+      "effect": "GATE",
+      "default_answer": "False",
+      "capability": null,
+      "claims": "A5",
+      "note": "Shared IT/OT credential and identity compromise was the most cited ICS/OT incident type in SANS 2026 (31%)."
+    },
+    {
+      "question_id": "Q_RA",
+      "text": "Is every remote connection into the plant (VPN, vendor, jump host) protected with MFA and no shared accounts?",
+      "effect": "GATE",
+      "default_answer": "False",
+      "capability": null,
+      "claims": "A5",
+      "note": "73% of all-time Dragos IR cases involved compromised VPN or jump host credentials."
+    },
+    {
+      "question_id": "Q_PLAN",
+      "text": "Is there an incident response and recovery plan that covers the plant and is exercised at least yearly?",
+      "effect": "RECOVERY_SHIFT",
+      "default_answer": "False",
+      "capability": null,
+      "claims": "B4",
+      "note": "SANS 2026: 46% of organizations with tested, integrated plans restore their most critical system within a day vs 27% overall. Association, not a guarantee."
+    },
+    {
+      "question_id": "Q_BAK",
+      "text": "Are backups kept offline and test-restored at least yearly?",
+      "effect": "QUALITATIVE",
+      "default_answer": "False",
+      "capability": null,
+      "claims": "A6,B5",
+      "note": "Dragos: strict segmentation plus tested offline backups shortened recovery. No effect size is published, so this answer does not change the numbers."
+    },
+    {
+      "question_id": "Q_IT",
+      "text": "Who handles IT security? None, a managed service provider, or in-house staff",
+      "effect": "CONTEXT",
+      "default_answer": "NONE",
+      "capability": null,
+      "claims": "A5",
+      "note": "Lack of expertise was the most cited organizational root cause in Sophos manufacturing 2025 (42.5%). It explains why attacks succeed; no source quantifies its effect on spread or recovery."
+    },
+    {
+      "question_id": "Q_MON",
+      "text": "Is the plant network monitored for threats?",
+      "effect": "CONTEXT",
+      "default_answer": "False",
+      "capability": null,
+      "claims": "A4",
+      "note": "Only 46% of Dragos assessments found adequate OT monitoring. No source ties monitoring to a measured change in downtime."
+    },
+    {
+      "question_id": "Q_PAPER",
+      "text": "Can the shop run jobs from paper travelers if MES is down?",
+      "effect": "ENGINE_CAPABILITY",
+      "default_answer": "False",
+      "capability": "PAPER",
+      "claims": "",
+      "note": null
+    },
+    {
+      "question_id": "Q_RESIDENT",
+      "text": "Are CNC programs stored on the machines, so they run without the program server?",
+      "effect": "ENGINE_CAPABILITY",
+      "default_answer": "False",
+      "capability": "RESIDENT",
+      "claims": "",
+      "note": null
+    },
+    {
+      "question_id": "Q_FGBUF",
+      "text": "Is there finished-goods stock that can ship while production is down?",
+      "effect": "ENGINE_CAPABILITY",
+      "default_answer": "False",
+      "capability": "FGBUF",
+      "claims": "",
+      "note": null
+    },
+    {
+      "question_id": "Q_OT",
+      "text": "Is overtime pre-authorized for catch-up?",
+      "effect": "ENGINE_CAPABILITY",
+      "default_answer": "False",
+      "capability": "OT",
+      "claims": "",
+      "note": null
+    }
+  ],
+  "dependencies": [
+    {
+      "edge_key": "ERP>IDP",
+      "consumer": "ERP",
+      "provider": "IDP",
+      "relation": "REQUIRES_SIGN_IN",
+      "basis": "TEMPLATE_ASSUMPTION: AD-integrated ERP",
+      "edge_kind": "SERVICE_DEPENDENCY"
+    },
+    {
+      "edge_key": "EMAIL>IDP",
+      "consumer": "EMAIL",
+      "provider": "IDP",
+      "relation": "REQUIRES_SIGN_IN",
+      "basis": "TEMPLATE_ASSUMPTION",
+      "edge_kind": "SERVICE_DEPENDENCY"
+    },
+    {
+      "edge_key": "CUI>IDP",
+      "consumer": "CUI",
+      "provider": "IDP",
+      "relation": "REQUIRES_SIGN_IN",
+      "basis": "TEMPLATE_ASSUMPTION",
+      "edge_kind": "SERVICE_DEPENDENCY"
+    },
+    {
+      "edge_key": "CAM>CUI",
+      "consumer": "CAM",
+      "provider": "CUI",
+      "relation": "REQUIRES_DRAWINGS",
+      "basis": "TEMPLATE_ASSUMPTION",
+      "edge_kind": "SERVICE_DEPENDENCY"
+    },
+    {
+      "edge_key": "MES>IDP",
+      "consumer": "MES",
+      "provider": "IDP",
+      "relation": "REQUIRES_SIGN_IN",
+      "basis": "TEMPLATE_ASSUMPTION: AD-integrated MES; local-account MES would remove this link",
+      "edge_kind": "SERVICE_DEPENDENCY"
+    },
+    {
+      "edge_key": "QMS>IDP",
+      "consumer": "QMS",
+      "provider": "IDP",
+      "relation": "REQUIRES_SIGN_IN",
+      "basis": "TEMPLATE_ASSUMPTION",
+      "edge_kind": "SERVICE_DEPENDENCY"
+    },
+    {
+      "edge_key": "NEW_JOB_RELEASE>MES",
+      "consumer": "NEW_JOB_RELEASE",
+      "provider": "MES",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: First operation of an order needs an MES traveler; orders not yet in MES also need the ERP order feed across the IT/OT firewall.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "NEW_JOB_RELEASE>ERP",
+      "consumer": "NEW_JOB_RELEASE",
+      "provider": "ERP",
+      "relation": "GATE_REQUIRES_IF_NOT_IN_MES",
+      "basis": "TEMPLATE_ASSUMPTION: First operation of an order needs an MES traveler; orders not yet in MES also need the ERP order feed across the IT/OT firewall.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "NEW_JOB_RELEASE>FW",
+      "consumer": "NEW_JOB_RELEASE",
+      "provider": "FW",
+      "relation": "GATE_REQUIRES_IF_NOT_IN_MES",
+      "basis": "TEMPLATE_ASSUMPTION: First operation of an order needs an MES traveler; orders not yet in MES also need the ERP order feed across the IT/OT firewall.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "PROGRAM_LOAD>DNC",
+      "consumer": "PROGRAM_LOAD",
+      "provider": "DNC",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: Each operation start loads a CNC program from DNC unless programs are kept resident at the control. A running program does not stop when DNC goes down.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "NEW_PROGRAM_RELEASE>CAM",
+      "consumer": "NEW_PROGRAM_RELEASE",
+      "provider": "CAM",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: A new part program needs the CUI drawing and the CAM station.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "NEW_PROGRAM_RELEASE>CUI",
+      "consumer": "NEW_PROGRAM_RELEASE",
+      "provider": "CUI",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: A new part program needs the CUI drawing and the CAM station.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "INSPECTION_RECORD>QMS",
+      "consumer": "INSPECTION_RECORD",
+      "provider": "QMS",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: CMM inspection needs its program and must write the inspection record; QA cannot release parts without it.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "MOTION_CONTROL>PLC_R",
+      "consumer": "MOTION_CONTROL",
+      "provider": "PLC_R",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: Robot-loaded 5-axis mills cannot run without the cell controller. A running part is interrupted and needs QA disposition.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "SHIP_RELEASE>ERP",
+      "consumer": "SHIP_RELEASE",
+      "provider": "ERP",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: Packing list, certificate of conformance and labels come from ERP.",
+      "edge_kind": "PRODUCTION_GATE"
+    },
+    {
+      "edge_key": "INVOICE_POSTING>ERP",
+      "consumer": "INVOICE_POSTING",
+      "provider": "ERP",
+      "relation": "GATE_REQUIRES",
+      "basis": "TEMPLATE_ASSUMPTION: Manual invoices are excluded in this template (reconciliation risk).",
+      "edge_kind": "PRODUCTION_GATE"
+    }
+  ]
+}

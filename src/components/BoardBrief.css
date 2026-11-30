@@ -1,0 +1,26 @@
+/* Board brief: dark on screen, black on white when printed. */
+.brief-backdrop{position:fixed;inset:0;z-index:280;display:flex;justify-content:center;align-items:flex-start;overflow:auto;background:rgba(3,12,20,.86);padding:24px;color:#e6f0f2;font-family:'IBM Plex Sans',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.brief-sheet{width:min(820px,100%);background:#102230;border:1px solid #36515f;border-radius:10px;box-shadow:0 26px 80px #0009}
+.brief-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 22px;border-bottom:1px solid #456778;font-size:12.5px;font-weight:500;color:#bdd7de}
+.brief-controls>div{display:flex;gap:7px}.brief-controls button{display:inline-flex;align-items:center;gap:6px;border:1px solid #517d8b;border-radius:6px;background:#214657;color:white;font-size:11px;padding:8px 10px;cursor:pointer}
+.brief-content{padding:34px 44px 42px}.brief-content h1{font-size:27px;margin:9px 0 12px}.brief-content h2{font-size:18px;margin:22px 0 10px}.brief-content h3{font-size:14px;margin:22px 0 8px}
+.brief-content p{line-height:1.65;font-size:12px;color:#c2d6dd}.brief-eyebrow{font-size:12.5px!important;color:#8fc9ce!important}
+.brief-warning{background:#3c3440;border:1px solid #947967;padding:13px;border-radius:8px;color:#f2e6d7!important;font-weight:600}
+.brief-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:19px 0 8px}
+.brief-metrics>div{padding:13px;border:1px solid #47717d;border-radius:8px;background:#183b49;display:flex;flex-direction:column;gap:7px}
+.brief-metrics small{font-size:11px;color:#b8d2d9}.brief-metrics span{font-size:11.5px;color:#b8d2d9}.brief-metrics strong{font-size:19px;line-height:1.2;color:#fff}
+.brief-qualifier{font-size:11px!important}
+.brief-facts{margin:15px 0;border-top:1px solid #466471}.brief-facts>div{display:grid;grid-template-columns:1fr 1.5fr;gap:12px;padding:9px 0;border-bottom:1px solid #365462}.brief-facts dt{font-size:12px;color:#a6c9d1}.brief-facts dd{font-size:12px;margin:0;overflow-wrap:anywhere}
+.brief-sources{padding-left:20px}.brief-sources li{font-size:12px;margin:10px 0;line-height:1.5}.brief-sources a{color:#a2dff0;overflow-wrap:anywhere;display:block;margin-top:4px}.brief-sources small{color:#b2c8d0;display:block}
+.brief-content footer{border-top:1px solid #466471;margin-top:26px;padding-top:12px;font-size:10px;line-height:1.6;color:#a6c6d0}
+@media(max-width:600px){.brief-backdrop{padding:0}.brief-sheet{border-radius:0}.brief-content{padding:18px}.brief-metrics{grid-template-columns:1fr 1fr}.brief-facts>div{grid-template-columns:1fr}.brief-controls{padding:10px}}
+@media print{@page{size:letter;margin:.55in}body *{visibility:hidden!important}.brief-backdrop,.brief-sheet,.brief-content,.brief-content *{visibility:visible!important}.brief-backdrop{position:absolute;left:0;top:0;background:white;padding:0;overflow:visible}.brief-sheet{width:100%;box-shadow:none;border:0;border-radius:0;background:white;color:#161f24}.brief-controls{display:none}.brief-content{padding:0}.brief-content h1,.brief-content h2,.brief-content h3,.brief-content p,.brief-content dt,.brief-content dd,.brief-content footer,.brief-eyebrow{color:#161f24!important}.brief-warning{background:#f6f3f0!important;border:1px solid #777;color:#222!important}.brief-metrics>div{background:#f5f7f7!important;border-color:#aaa;break-inside:avoid}.brief-metrics strong,.brief-metrics small{color:#161f24!important}.brief-facts{border-color:#888}.brief-facts>div{border-color:#ddd}.brief-sources a{color:#173b7b!important}.brief-sources small{color:#333!important}.brief-content footer{color:#333!important}}
+.brief-truecost{display:grid;grid-template-columns:1.6fr 1fr;gap:10px;margin:18px 0 6px}
+.brief-truecost>div{padding:14px;border:1px solid #47717d;border-radius:8px;background:#183b49;display:flex;flex-direction:column;gap:5px}
+.brief-truecost small{font-size:11px;color:#b8d2d9;}.brief-truecost strong{font-size:30px;line-height:1.1;color:#fff}.brief-truecost span{font-size:12px;color:#c2d6dd}
+.brief-truecost>div+div strong{font-size:20px;color:#c9d6dc}
+@media(max-width:600px){.brief-truecost{grid-template-columns:1fr}}
+@media print{.brief-truecost>div{background:#f5f7f7!important;border-color:#aaa}.brief-truecost strong,.brief-truecost small,.brief-truecost span{color:#161f24!important}}
+/* Figures without boxes: hairlines and spacing only. */
+.brief-truecost>div,.brief-metrics>div{background:transparent;border:0;border-radius:0;padding:10px 0}
+.brief-truecost,.brief-metrics{border-top:1px solid #36515f;border-bottom:1px solid #36515f;gap:24px}

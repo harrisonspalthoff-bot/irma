@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+const read=f=>fs.readFileSync(new URL('../src/'+f,import.meta.url),'utf8');
+const source=['V5App.tsx','ui/StepFlow.tsx','ui/Consequences.tsx','ui/Method.tsx','ui/FloorPanel.tsx','ui/Drawers.tsx'].map(read).join('\n');
+test('redundant factory financial overlay and lower summary cards were removed from React',()=>{assert.doesNotMatch(source,/scene-impact-callout|className="board-lower"|FINANCIAL BOUNDARY|WHAT THE DOLLARS MEAN/)});
+test('readiness is one interactive control with retained 9-question entry point',()=>{assert.match(source,/setReadinessOpen\(true\)/);assert.match(source,/QUESTION_GROUPS/);assert.match(source,/aria-label=\{'Plant readiness, '/);assert.doesNotMatch(source,/className="plant-pill"/);assert.doesNotMatch(source,/Resilience controls/)});
+test('cost figures carry one disclosure of exclusions and no invented total',()=>{assert.match(source,/What is and isn't counted/);assert.match(source,/Not priced/);assert.doesNotMatch(source,/Total incident cost/);assert.match(source,/not added/)});
+test('factory remains selectable and does not receive plant-level money',()=>{assert.match(source,/<IsometricFloor /);assert.match(source,/<PlantImpactMap /);assert.doesNotMatch(source,/V5Floor/);assert.doesNotMatch(source,/3D orbit/);assert.match(source,/select=\(id:string\)=>/);assert.doesNotMatch(source,/PLANT-LEVEL ESTIMATED DISRUPTION/)});

@@ -1,0 +1,20 @@
+.factory-svg-fallback{position:relative;width:100%;height:100%;min-height:420px;background:#082332;display:flex;flex-direction:column;overflow:hidden}
+.factory-svg-fallback svg{width:100%;height:100%;min-height:0;flex:1;display:block;touch-action:manipulation}
+.factory-svg-fallback svg .iso-device{cursor:pointer;outline:0}
+.factory-svg-fallback svg .iso-device:focus-visible{filter:drop-shadow(0 0 6px #b4fff4)}
+.factory-svg-fallback svg .iso-device:hover>rect:nth-last-child(2){stroke:#c6fff0}
+.factory-svg-fallback .factory-fallback-foot{position:absolute;bottom:8px;left:12px;right:12px;display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#a5cbd2;pointer-events:none;text-shadow:0 1px 2px #061922}
+.factory-svg-fallback .factory-fallback-foot span:first-child{font-weight:750;color:#a4e2d2}
+
+
+/* Phones: the floor pans inside its own frame at full scale, so equipment labels render at 11 px or more.
+ * The grid view is the default under 768 px. */
+.iso-scroll{display:flex;flex:1;min-height:0;min-width:0;overflow:hidden}
+.factory-svg-fallback .iso-scroll svg{height:100%;width:100%;min-width:0;flex:1}
+@media(max-width:767px){
+ .factory-svg-fallback{min-height:0;overflow:hidden}
+ .factory-svg-fallback .iso-scroll{height:520px;flex:0 0 auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain}
+ .factory-svg-fallback .iso-scroll svg{width:1420px;min-width:1420px;height:620px;flex:none}
+ .factory-svg-fallback .factory-fallback-foot{position:static;width:auto;white-space:normal;padding:7px 10px;flex:none}
+ .factory-svg-fallback .factory-fallback-foot span:last-child{display:none}
+}

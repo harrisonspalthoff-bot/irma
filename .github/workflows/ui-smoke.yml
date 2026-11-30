@@ -1,0 +1,42 @@
+name: IRMA synthetic browser smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  browser-acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install exact project dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Build offline reference UI
+        run: npm run build
+        env:
+          VITE_IRMA_SOURCE: synthetic
+          VITE_PUBLIC_BASE_PATH: /
+      - name: Install pinned isolated browser test dependency
+        run: npm install --no-save --package-lock=false playwright@1.56.1
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start compiled synthetic Vite preview
+        run: |
+          npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/irma-ui-preview.log 2>&1 &
+      - name: Exercise desktop/mobile incident workbench
+        run: node tools/smoke-ui.mjs
+      - name: Retain private QA screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: irma-synthetic-browser-qa
+          path: smoke-artifacts/
+          if-no-files-found: ignore
+          retention-days: 7

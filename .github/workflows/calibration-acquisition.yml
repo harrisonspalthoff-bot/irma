@@ -1,0 +1,29 @@
+name: IRMA public calibration acquisition
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/acquire-census.py'
+      - '.github/workflows/calibration-acquisition.yml'
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch and inspect published Census files
+        run: python tools/acquire-census.py artifacts/census-source
+      - name: Preserve downloaded sources and extraction manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: irma-census-source-acquisition
+          path: artifacts/census-source/
+          if-no-files-found: error
+          retention-days: 7

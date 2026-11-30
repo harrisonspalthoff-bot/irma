@@ -1,0 +1,12 @@
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import {resolve} from 'node:path';
+import {calibrationRows,validateCalibrationRows,calibrationCsv,CALIBRATION_COLUMNS,CALIBRATION_VERSION} from '../src/v5/calibrationExport.js';
+const out=resolve(process.argv[2]??'artifacts/calibration');
+mkdirSync(out,{recursive:true});
+const rows=calibrationRows(),info=validateCalibrationRows(rows),csv=calibrationCsv(rows);
+const sha=createHash('sha256').update(csv).digest('hex');
+const manifest={...info,columns:CALIBRATION_COLUMNS,sha256:sha,file:'irma-calibration.csv',classification:'candidate-public-evidence-snapshot-not-live-Foundry',nativeEvidenceContract:'22 existing claims unchanged',counts:Object.fromEntries([...new Set(rows.map(r=>r.classification))].map(k=>[k,rows.filter(r=>r.classification===k).length]))};
+writeFileSync(resolve(out,'irma-calibration.csv'),csv);
+writeFileSync(resolve(out,'irma-calibration.manifest.json'),JSON.stringify(manifest,null,2)+'\n');
+console.log(JSON.stringify(manifest));

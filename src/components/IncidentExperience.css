@@ -1,0 +1,84 @@
+.experience-picker{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:11px 14px;margin:4px 0 10px;border:1px solid #315361;background:#102c39;border-radius:10px;color:#e4f1f3}
+.experience-picker label{font-size:11px;font-weight:750;color:#b9d5dd;white-space:nowrap}
+.experience-picker select{appearance:auto;max-width:100%;min-width:min(380px,100%);flex:0 1 400px;background:#193d4a;color:#f4faf9;border:1px solid #5b8992;border-radius:7px;padding:10px 12px;font:650 12px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.experience-scenario-note{font-size:10px;color:#a8c5ce;line-height:1.5;flex:1;min-width:230px}
+.experience-timeline{margin:0 0 12px;padding:12px 14px;border:1px solid #304f5c;border-radius:10px;background:#102a37;color:#e8f3f4}
+.experience-timeline-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.experience-timeline-summary{min-width:0;flex:1}
+.experience-timeline-summary span,.experience-overline{display:block;font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:#88bfc7;font-weight:750}
+.experience-timeline-summary p{font-size:12px;line-height:1.45;margin:5px 0 0;color:#d1e5e9}
+.experience-timeline-actions{display:flex;align-items:center;gap:7px;flex:none}
+.experience-timeline-actions button,.experience-sequence-controls button,.experience-timeline-minimal button{display:inline-flex;align-items:center;gap:5px;border:1px solid #456b79;color:#d8ecee;background:#1c4250;border-radius:7px;padding:8px 10px;font-size:11px;white-space:nowrap;cursor:pointer}
+.experience-sequence-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.experience-timeline.is-expanded{padding-bottom:15px}
+.experience-timeline.is-expanded .experience-timeline-top{margin-bottom:12px}
+.experience-sequence-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.experience-sequence-controls span{font-size:10px;color:#a8c6ce}
+.experience-stages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.experience-stage{min-width:0;text-align:left;border:1px solid #395967;border-radius:7px;background:#153440;padding:9px;color:#bcd2dc;font-size:11px;line-height:1.3;cursor:pointer}
+.experience-stage:hover,.experience-stage:focus-visible{border-color:#8abbbd}
+.experience-stage.is-active{background:#22515a;border-color:#8addc9;color:white}
+.experience-stage.is-past{border-color:#648b89}
+.experience-stage-detail{border:1px solid #315766;border-radius:8px;padding:12px;background:#102e3b}
+.experience-stage-detail p{font-size:12px;margin:6px 0;color:#e9f5f7;line-height:1.55}
+.experience-stage-detail small,.experience-stage-evidence{font-size:10px;color:#b0c9d1}
+.experience-timeline-minimal{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.experience-timeline-minimal p{font-size:12px;margin:0;line-height:1.5}
+.experience-modal-backdrop{position:fixed;inset:0;z-index:250;background:rgba(1,11,20,.78);display:flex;justify-content:flex-end}
+.experience-assessment{background:#0e2936;border-left:1px solid #3b6876;color:#e7f3f5;width:min(510px,100vw);height:100%;overflow-y:auto;padding:24px}
+.experience-assessment header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.experience-assessment header h2{font-size:20px;margin:8px 0}
+.experience-assessment header button{background:#173d4d;color:white;border:1px solid #457282;border-radius:7px;padding:7px;cursor:pointer}
+.experience-assessment-intro,.experience-assessment-foot p{font-size:12px;line-height:1.65;color:#b4cdd5}
+.experience-fields{display:grid;grid-template-columns:1fr;gap:13px;margin:20px 0}
+.experience-fields label,.experience-response label{font-size:12px;display:flex;flex-direction:column;gap:6px;color:#d3e7ee}
+.experience-fields input,.experience-response input,.experience-response-grid select{color:#f4fafb;background:#0a202d;border:1px solid #466a79;border-radius:7px;padding:9px;font:inherit;width:100%}
+.experience-assessment-foot{border-top:1px solid #335867;padding-top:18px}
+.experience-assessment-foot button{display:flex;gap:7px;align-items:center;color:#d7eaeb;background:#1c4453;border:1px solid #476f7d;border-radius:7px;padding:8px 12px;cursor:pointer}
+.experience-interventions,.experience-evidence{border-top:1px solid #335565;margin-top:18px;padding-top:16px}
+.experience-interventions h3,.experience-evidence h3{font-size:16px;margin:8px 0}
+.experience-interventions p,.experience-evidence p{font-size:12px;line-height:1.6;color:#aec9d1}
+.experience-response-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:12px 0}
+.experience-response{padding:12px;border:1px solid #3e6574;border-radius:10px;display:flex;flex-direction:column;gap:10px;background:#143442}
+.experience-response strong{font-size:12px}
+.experience-response small{font-size:11px;color:#c0d7df;line-height:1.5}
+.experience-limit{display:flex;align-items:flex-start;gap:7px;background:rgba(187,145,59,.1);padding:10px;border-radius:8px;border:1px solid rgba(187,145,59,.4)}
+.experience-sensitivity{font-size:12px;padding:9px;border:1px solid #34596c;border-radius:8px}
+.experience-sensitivity summary{cursor:pointer}
+.experience-band-values{display:grid;gap:8px;padding:8px 0;color:#e2f1f4}
+.experience-evidence a{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;color:#b4eced;border:1px solid #345d6a;padding:10px;margin:7px 0;border-radius:8px}
+.experience-evidence a span{display:flex;flex-direction:column;gap:4px}
+.experience-evidence a small{color:#accad3;font-size:11px}
+.experience-evidence-note{font-size:11px!important}
+@media(max-width:900px){.experience-stages{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.experience-picker{padding:10px}.experience-picker select{flex:1 1 100%;min-width:0}.experience-scenario-note{min-width:0;flex:1 1 100%}.experience-timeline{padding:11px}.experience-timeline-top{align-items:flex-start;flex-direction:column}.experience-timeline-actions{align-self:stretch}.experience-stages{grid-template-columns:repeat(2,minmax(0,1fr))}.experience-response-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.experience-stage,.experience-sequence-toggle svg{transition:none}}
+
+/* Three evidence-backed headline metrics; conditional contract exposure is in details. */
+.irma-board .board-impact{grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr))}
+.irma-board .board-actions{display:flex;flex-wrap:wrap;gap:8px}
+.irma-board .board-impact .impact-action{min-width:0}
+@media(max-width:740px){.irma-board .board-impact{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.irma-board .board-impact{grid-template-columns:1fr}}
+
+.experience-contribution{background:#153743;border:1px solid #447080;border-radius:10px;padding:16px;margin:18px 0}
+.experience-contribution h3{margin:7px 0 9px;font-size:14px}
+.experience-contribution>strong{display:block;font-size:24px;margin:5px 0;color:#eaf8fb}
+.experience-contribution p{color:#bad0d8;font-size:11px;line-height:1.65}
+.experience-contribution a{color:#9fe6e8;font-size:11px;display:inline-flex;gap:5px;align-items:center}
+.experience-signal{display:flex;gap:6px;align-items:flex-start;color:#8dd1cf!important;font-size:11px!important}
+
+.experience-case-study{font-size:11px;line-height:1.6;color:#bfdae0;background:#102b37;border-left:3px solid #5babb9;border-radius:5px;padding:9px 11px;margin:0 0 12px}
+.experience-case-study strong{color:#d5eff1}.experience-case-study a{color:#a9e5ed;margin-left:5px;white-space:nowrap}
+
+.experience-file-tools{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.experience-file-tools button{background:#1a4554;color:#d7ecee;border:1px solid #477582;border-radius:7px;padding:8px 10px;min-height:35px;font-size:11px;display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.experience-file-tools button:hover,.experience-file-tools button:focus-visible{border-color:#a4d8d8}
+.experience-assessment-foot>small{display:block;font-size:10px;line-height:1.5;color:#acc6ce}
+.experience-file-error{font-size:11px;color:#ffd3cc!important}
+
+.experience-mechanism-options{position:relative;flex:0 1 auto;font-size:11px;color:#b2d8dd}
+.experience-mechanism-options>summary{cursor:pointer;white-space:nowrap;padding:6px 3px;font-weight:650}
+.experience-mechanism-options[open]{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #426672;padding-top:9px}
+.experience-mechanism-options[open] select{width:min(100%,440px);max-width:100%;flex:0 1 440px}
+.experience-mechanism-options[open] label{display:block;flex-basis:100%}

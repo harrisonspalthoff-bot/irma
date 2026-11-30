@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
+import {assetDisplayPoint,displayBounds} from '../src/scene/isometricLayout.js';
+const source=JSON.parse(fs.readFileSync(new URL('../src/v5/reference_floor.json',import.meta.url),'utf8'));
+test('all 21 source assets retain identity, fit and avoid overlapping body/label bounds',()=>{const snapshot=JSON.stringify(source.assets);assert.equal(source.assets.length,21);const b=source.assets.map(a=>({id:a.id,...displayBounds(a)}));for(const a of b){assert.ok(a.left>=0&&a.top>=0&&a.right<=1420&&a.bottom<=620,a.id);for(const c of b){if(a.id===c.id)continue;const w=Math.min(a.right,c.right)-Math.max(a.left,c.left),h=Math.min(a.bottom,c.bottom)-Math.max(a.top,c.top);assert.ok(w<=0||h<=0,a.id+' overlaps '+c.id)}}assert.equal(JSON.stringify(source.assets),snapshot);assert.ok(source.assets.every(a=>assetDisplayPoint(a).every(Number.isFinite)))});
